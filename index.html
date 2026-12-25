@@ -217,10 +217,6 @@ input,select,textarea{font-family:inherit;}
   flex:1;display:flex;align-items:center;justify-content:center;padding:40px;position:relative;
   min-height:0;overflow-y:auto;
 }
-.pond-decoration{
-  position:absolute;bottom:0;left:0;right:0;height:220px;pointer-events:none;
-  opacity:0.5;color:var(--brass-dim);
-}
 .import-card{
   width:100%;max-width:520px;text-align:left;position:relative;z-index:1;
   padding:40px 36px 32px;
@@ -233,20 +229,10 @@ input,select,textarea{font-family:inherit;}
   animation:riseIn .5s cubic-bezier(.2,.8,.3,1);
 }
 @keyframes riseIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
-.folio-number{
-  position:absolute;top:-11px;left:32px;background:var(--ink-0);padding:0 10px;
-  font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.12em;color:var(--muted);
-  text-transform:uppercase;
-}
 .import-card h2{
   font-family:var(--font-display);font-weight:500;font-size:22px;margin:0 0 10px;color:var(--paper);
 }
 .import-copy{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 22px;}
-.import-formats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;}
-.import-format-chip{
-  font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.03em;color:var(--paper-dim);
-  border:1px solid var(--line-soft);border-radius:20px;padding:4px 10px;
-}
 .drop-zone{
   display:block;cursor:pointer;
   border:1.5px dashed var(--line);
@@ -1048,6 +1034,56 @@ select option{color:var(--paper);}
   font-family:var(--font-mono);font-size:10.5px;background:var(--ink-2);border:1px solid var(--line-soft);
   border-radius:4px;padding:2px 6px;flex-shrink:0;
 }
+body{background-image:none;}
+.masthead{padding:10px 16px;border-bottom:0;}
+.masthead-text h1{font-size:22px;font-weight:600;letter-spacing:-.01em;}
+.tagline{font-size:12px;letter-spacing:0;}
+.workbench{gap:8px;padding:0 8px;}
+.workbench-body{gap:8px;}
+.ribbon,.steps-rail,.bench-main,.inspector{border:1px solid var(--line-soft);border-radius:18px;background:var(--ink-1);}
+.bench-main,.inspector{overflow:hidden;}
+.statusbar{background:transparent;border:0;}
+.ribbon-tabs{padding:8px 10px 0;gap:4px;border:0;}
+.ribbon-tab{border:0;border-radius:999px;padding:6px 14px;}
+.ribbon-tab.is-active{background:var(--brass);color:var(--on-brass);}
+.ribbon-tab.is-contextual.is-active{background:var(--verdigris);color:var(--ink-0);}
+.ribbon-btn,.tab-btn,.step-card,.source-card,.rail-node,.query-button,.palette-item,.inspector-picker-item{border-radius:12px;}
+.palette-box{border-radius:22px;}
+.rail-head h2,.queries-title,.ribbon-group-label,.palette-section-label,.version-latest-head span{font-family:var(--font-body);font-size:11.5px;letter-spacing:0;text-transform:none;}
+.btn-ghost,.btn-solid{border-radius:999px;}
+.btn-solid,.btn-solid:hover{box-shadow:none;transform:none;}
+.preview-table tbody tr:not(.is-row-selected):hover td{background:rgba(var(--brass-rgb),.07);}
+.import-screen{padding:24px;align-items:flex-start;justify-content:center;}
+.import-card{margin:auto;width:100%;max-width:560px;display:flex;flex-direction:column;text-align:center;padding:0;background:none;border:0;box-shadow:none;}
+.import-card>*{order:9;}
+.import-card>#backToWorkbenchBtn{order:0;align-self:flex-start;}
+.pond{order:1;width:100%;height:auto;overflow:visible;}
+.import-card>h2{order:2;font-size:clamp(28px,5vw,38px);letter-spacing:-.02em;line-height:1.1;margin:14px 0 8px;}
+.import-card>.import-copy{order:3;margin:0 auto 22px;max-width:42ch;}
+.import-card>#resumeCard{order:4;text-align:left;}
+.import-card>#dropZone{order:5;padding:18px;border:1.5px dashed rgba(var(--brass-rgb),.45);border-radius:22px;background:var(--ink-1);}
+.import-card>#dropZone:hover,.import-card>#dropZone.is-dragover{border-color:var(--brass);background:rgba(var(--brass-rgb),.08);}
+.import-card .drop-zone-inner{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:14px;row-gap:2px;text-align:left;}
+.import-card .drop-zone-inner svg{grid-row:span 2;width:48px;height:48px;padding:11px;border-radius:14px;background:var(--brass);color:var(--on-brass);}
+.import-card>#importOptions{order:6;text-align:left;}
+.import-card>#importError{order:7;}
+.import-card>#enginePicker{order:8;gap:6px;margin:14px 0 4px;padding:5px;border-radius:20px;background:var(--ink-2);}
+.import-card .engine-option{flex:1;text-align:center;border:1px solid transparent;border-radius:15px;background:none;}
+.import-card .engine-option.is-selected{background:var(--ink-1);border-color:rgba(var(--brass-rgb),.5);}
+.pond .bob{animation:bob 5s ease-in-out infinite;}
+.pond .ripple{fill:none;stroke:var(--brass);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:ripple 6s ease-out infinite;opacity:0;}
+.pond .ripple:nth-of-type(2){animation-delay:2s;}
+.pond .ripple:nth-of-type(3){animation-delay:4s;}
+.pond .loose{transition:transform .5s var(--ease-smooth);}
+.pond .loose rect{animation:bob 6s ease-in-out infinite;}
+.pond .loose rect:nth-child(2n){animation-delay:-2s;}
+.pond .loose rect:nth-child(3n){animation-delay:-4s;}
+.import-card:has(.is-dragover) .loose{transform:translateX(34px);}
+@keyframes bob{50%{transform:translateY(-5px);}}
+@keyframes ripple{0%{transform:scale(.55);opacity:.5;}100%{transform:scale(1.5);opacity:0;}}
+@media (prefers-reduced-motion:reduce){.pond *{animation:none !important;}}
+@media (max-width:600px){.import-screen{padding:14px;}.import-card .engine-option span{display:none;}}
+@media (max-width:760px){.workbench{gap:6px;padding:0 4px;}}
 @media (max-width:900px){
   .steps-rail{width:200px;}
   .inspector{
@@ -1112,13 +1148,15 @@ select option{color:var(--paper);}
 }
 .engine-option strong{display:block;font-size:13px;color:var(--paper);margin-bottom:3px;font-weight:600;}
 .engine-option span{display:block;font-size:11.5px;color:var(--muted);line-height:1.45;}
+@media (max-width:600px){.masthead .tagline,.masthead .status-label,.masthead .engine-version-btn,.ribbon .ribbon-group-label{display:none;}.workbench .steps-rail{max-height:24vh;overflow:auto;}}
 </style>
 </head>
 <body>
 <noscript><div class="noscript-box"><strong>Duckbench needs JavaScript.</strong><br>Everything runs locally in your browser, so please enable JavaScript for this page and reload.</div></noscript>
 <script>
   (function(){
-    var saved = localStorage.getItem('duckbench-theme');
+    var saved = null;
+    try { saved = localStorage.getItem('duckbench-theme'); } catch (e) {}
     var isLight = saved ? saved === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches;
     if (isLight) document.documentElement.setAttribute('data-theme', 'light');
   })();
@@ -1171,22 +1209,32 @@ select option{color:var(--paper);}
   </header>
 
   <section id="importScreen" class="import-screen">
-    <svg class="pond-decoration" viewBox="0 0 800 220" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 120 Q 50 100 100 120 T 200 120 T 300 120 T 400 120 T 500 120 T 600 120 T 700 120 T 800 120" stroke="currentColor" stroke-width="1" fill="none" opacity="0.5"/>
-      <path d="M0 150 Q 60 130 120 150 T 240 150 T 360 150 T 480 150 T 600 150 T 720 150 T 800 150" stroke="currentColor" stroke-width="1" fill="none" opacity="0.35"/>
-      <path d="M0 180 Q 70 165 140 180 T 280 180 T 420 180 T 560 180 T 700 180 T 800 180" stroke="currentColor" stroke-width="1" fill="none" opacity="0.2"/>
-    </svg>
     <div class="import-card">
-      <div class="folio-number">Import</div>
       <button id="backToWorkbenchBtn" class="btn-ghost btn-small" type="button" hidden style="margin-bottom:12px">← Back to workbench</button>
-      <h2>Bring in your data</h2>
-      <p class="import-copy">A CSV, Excel, or Parquet file. Your data is processed in this browser tab and isn’t uploaded — but the app does fetch some libraries from the internet on first load, and the page’s security policy blocks Custom SQL steps from reaching any site except the library CDNs it loads from.</p>
-      <div class="import-formats">
-        <span class="import-format-chip">.csv</span>
-        <span class="import-format-chip">.tsv</span>
-        <span class="import-format-chip">.xlsx / .xls</span>
-        <span class="import-format-chip">.parquet</span>
-      </div>
+      <svg class="pond" viewBox="0 0 560 176" aria-hidden="true">
+        <ellipse class="ripple" cx="280" cy="142" rx="88" ry="13"/><ellipse class="ripple" cx="280" cy="142" rx="88" ry="13"/><ellipse class="ripple" cx="280" cy="142" rx="88" ry="13"/>
+        <path d="M70 142H196M364 142H490" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round"/>
+        <g class="loose">
+          <rect x="62" y="44" width="30" height="12" rx="5" fill="var(--plum)" transform="rotate(-18 77 50)"/>
+          <rect x="112" y="84" width="18" height="18" rx="6" fill="var(--verdigris)" transform="rotate(16 121 93)"/>
+          <rect x="76" y="104" width="38" height="12" rx="5" fill="var(--muted)" opacity=".45" transform="rotate(8 95 110)"/>
+          <rect x="138" y="38" width="14" height="14" rx="5" fill="var(--rust)" transform="rotate(30 145 45)"/>
+          <rect x="146" y="112" width="24" height="10" rx="4" fill="var(--brass-dusty)" transform="rotate(-10 158 117)"/>
+          <rect x="170" y="66" width="10" height="10" rx="4" fill="var(--brass)" opacity=".6"/>
+        </g>
+        <g transform="translate(216 26)"><g class="bob">
+          <g fill="#FE6164"><rect x="15" y="46" width="24" height="26" rx="8"/><rect x="15" y="82" width="24" height="30" rx="8"/><path d="M49 64V40A24 24 0 0 1 73 16H77A20 20 0 0 1 96.6 31L109 34.4Q114 36 114 40Q114 44 109 45.6L96 49C92 54 95 59 95 64A8 8 0 0 1 87 72H57A8 8 0 0 1 49 64Z"/><path d="M49 90A8 8 0 0 1 57 82H87A8 8 0 0 1 95 90V96A16 16 0 0 1 79 112H57A8 8 0 0 1 49 104Z"/></g>
+          <circle cx="78" cy="33" r="6" fill="var(--ink-0)"/>
+        </g></g>
+        <g fill="var(--line)">
+          <g fill="var(--brass)"><rect x="392" y="50" width="34" height="16" rx="6"/><rect x="431" y="50" width="34" height="16" rx="6"/><rect x="470" y="50" width="34" height="16" rx="6"/></g>
+          <rect x="392" y="72" width="34" height="14" rx="5"/><rect x="431" y="72" width="34" height="14" rx="5"/><rect x="470" y="72" width="34" height="14" rx="5"/>
+          <rect x="392" y="92" width="34" height="14" rx="5"/><rect x="431" y="92" width="34" height="14" rx="5"/><rect x="470" y="92" width="34" height="14" rx="5"/>
+          <rect x="392" y="112" width="34" height="14" rx="5"/><rect x="431" y="112" width="34" height="14" rx="5"/><rect x="470" y="112" width="34" height="14" rx="5"/>
+        </g>
+      </svg>
+      <h2>Let’s tidy your data</h2>
+      <p class="import-copy">Your file stays in this tab and is never uploaded. Some libraries download on first load.</p>
       <div id="enginePicker" class="engine-picker" role="radiogroup" aria-label="Engine">
         <button type="button" class="engine-option is-selected" data-engine="duckdb" aria-pressed="true">
           <strong>Full</strong>
@@ -1198,7 +1246,7 @@ select option{color:var(--paper);}
         </button>
       </div>
       <div id="resumeCard" class="resume-card" hidden></div>
-      <label id="dropZone" class="drop-zone" for="fileInput">
+      <label id="dropZone" tabindex="0" role="button" class="drop-zone" for="fileInput">
         <div class="drop-zone-inner">
           <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M17 22V6M17 6L10 13M17 6L24 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1433,6 +1481,7 @@ const el = (tag, attrs={}, ...kids) => {
   }
   return n;
 };
+const prefStore = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
 const uid = (() => { let n = 0; return (p='id') => `${p}${(++n).toString(36)}${Math.random().toString(36).slice(2,6)}`; })();
 const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 const clamp = (v,a,b) => Math.max(a, Math.min(b,v));
@@ -1589,10 +1638,10 @@ function toggleTheme(){
   uiState.theme = uiState.theme === 'light' ? 'dark' : 'light';
   if (uiState.theme === 'light') document.documentElement.setAttribute('data-theme','light');
   else document.documentElement.removeAttribute('data-theme');
-  localStorage.setItem('duckbench-theme', uiState.theme);
+  prefStore.set('duckbench-theme', uiState.theme);
 }
 window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
-  if (localStorage.getItem('duckbench-theme')) return;
+  if (prefStore.get('duckbench-theme')) return;
   uiState.theme = e.matches ? 'light' : 'dark';
   if (uiState.theme === 'light') document.documentElement.setAttribute('data-theme','light');
   else document.documentElement.removeAttribute('data-theme');
@@ -1710,13 +1759,13 @@ const q = (name) => `"${String(name).replace(/"/g, '""')}"`;
 const esc = (v) => `'${String(v).replace(/'/g, "''")}'`;
 const likeEscape = (v) => String(v).replace(/[\\%_]/g, c => '\\' + c);
 function csvFormulaGuardCell(v){
-return (typeof v === 'string' && v.length && /^[=+\-@]/.test(v)) ? `'${v}` : v;
+return (typeof v === 'string' && v.length && /^[=+\-@\t\r]/.test(v)) ? `'${v}` : v;
 }
 function csvGuardedSelectList(cols){
 return cols.map(c => {
 const isText = !NUMERIC_TYPE_RE.test(c.type) && !BOOL_TYPE_RE.test(c.type) && !DATE_TYPE_RE.test(c.type);
-const valueExpr = isText ? `(CASE WHEN ${q(c.name)} IS NOT NULL AND LEFT(${q(c.name)}, 1) IN ('=', '+', '-', '@') THEN '''' || ${q(c.name)} ELSE ${q(c.name)} END)` : q(c.name);
-const guardedAlias = /^[=+\-@]/.test(c.name) ? `'${c.name}` : c.name;
+const valueExpr = isText ? `(CASE WHEN ${q(c.name)} IS NOT NULL AND LEFT(${q(c.name)}, 1) IN ('=', '+', '-', '@', chr(9), chr(13)) THEN '''' || ${q(c.name)} ELSE ${q(c.name)} END)` : q(c.name);
+const guardedAlias = /^[=+\-@\t\r]/.test(c.name) ? `'${c.name}` : c.name;
 return `${valueExpr} AS ${q(guardedAlias)}`;
 }).join(', ');
 }
@@ -1985,6 +2034,8 @@ function renderStepCacheFlags(){
 
 async function loadDuckDB(version, { pin = false } = {}){
   if (dataState.conn && dataState.hasSource) { const e = new Error('A dataset is loaded — reload the page to start a new session on a different version.'); e.locked = true; throw e; }
+  version = String(version).trim();
+  if (!parseDuckVersion(version)) throw new Error('Enter an exact version such as 1.32.0.');
   const bad = denylistReason(version);
   if (bad) { const e = new Error(bad); e.denylisted = true; throw e; }
   setEngineStatus('loading', `fetching duckdb-wasm@${version}…`);
@@ -2015,11 +2066,14 @@ async function loadDuckDB(version, { pin = false } = {}){
       }),
       stallPromise
     ]);
+    await db.open({ query: { castTimestampToDate: true } });
+  } catch (e) {
+    worker.terminate();
+    throw e;
   } finally {
+    URL.revokeObjectURL(workerUrl);
     clearTimeout(idleTimer);
   }
-  URL.revokeObjectURL(workerUrl);
-  await db.open({ query: { castTimestampToDate: true } });
   const conn = await db.connect();
   installConnQueue(conn);
   duckStepCache.clear();
@@ -2332,10 +2386,10 @@ async function runPage(sql, offset, limit, orderBy, mode, matTable){
   const selectList = nonRid.map(c => isRiskyDisplayType(c.type) ? `CAST(${q(c.name)} AS VARCHAR) AS ${q(c.name)}` : q(c.name));
   const parts = selectList.slice();
   if (hasRid) parts.push(q(RID));
-  let source = `(${sql})`, order;
+  let source = `(${sql}) AS __s`, order;
   if (mode === 'materialized' && matTable){ source = q(matTable); order = ` ORDER BY ${q('__gpos')}`; }
-  else if (mode === 'ordered') order = orderBy ? `${orderBySQL(orderBy)}${hasRid ? `, ${q(RID)}` : ''}` : (hasRid ? ` ORDER BY ${q(RID)}` : '');
-  else order = `${orderBySQL(orderBy)}${orderBy && hasRid ? `, ${q(RID)}` : ''}`;
+  else if (mode === 'ordered') order = orderBy ? `${orderBySQL(orderBy, '__s')}${hasRid ? `, ${q(RID)}` : ''}` : (hasRid ? ` ORDER BY ${q(RID)}` : '');
+  else order = `${orderBySQL(orderBy, '__s')}${orderBy && hasRid ? `, ${q(RID)}` : ''}`;
   const lim = Number.isFinite(limit) ? ` LIMIT ${limit+1}` : '';
   const wrapped = `SELECT ${parts.join(', ') || 'NULL'} FROM ${source}${order}${lim}${offset ? `${lim ? '' : ' LIMIT ALL'} OFFSET ${offset}` : ''}`;
   const result = await dataState.conn.query(wrapped);
@@ -2422,7 +2476,7 @@ async function wrapSelectForDisplay(sql){
   for (let i=0;i<described.numRows;i++) colTypes.push({ name: described.getChildAt(0).get(i), type: described.getChildAt(1).get(i) });
   const nonRid = colTypes.filter(c=>c.name!==RID);
   const selectList = nonRid.map(c => isRiskyDisplayType(c.type) ? `CAST(${q(c.name)} AS VARCHAR) AS ${q(c.name)}` : q(c.name));
-  return { sql: `SELECT ${selectList.join(', ')||'NULL'} FROM (${sql})`, columns: nonRid };
+  return { sql: `SELECT ${selectList.join(', ')||'NULL'} FROM (${sql}) AS __s`, columns: nonRid };
 }
 
 async function refreshSourceSchema(){
@@ -2559,7 +2613,7 @@ async function runBatchFileArquero(file, steps){
   const aq = await loadAq();
   const text = await file.text();
   const delimiter = file.name.toLowerCase().endsWith('.tsv') ? '\t' : ',';
-  const table = aq.fromCSV(text, { parse:'auto', delimiter });
+  const table = readCsvLossless(aq, text, { delimiter });
   const compiled = await compileAq(steps, steps.length-1, table);
   if (compiled.error) return { ok:false, error: `Step ${compiled.errorIndex+1}: ${compiled.error}` };
   const plan = makeArqueroPlan(compiled);
@@ -2777,7 +2831,7 @@ async function exportCustomCsvImpl(plan, cols, limit, nullStr){
     const valueExpr = isText
       ? `(CASE WHEN ${q(c.name)} IS NOT NULL AND LEFT(${q(c.name)}, 1) IN ('=', '+', '-', '@') THEN '''' || ${q(c.name)} ELSE ${q(c.name)} END)`
       : q(c.name);
-    const guardedAlias = /^[=+\-@]/.test(c.name) ? `'${c.name}` : c.name;
+    const guardedAlias = /^[=+\-@\t\r]/.test(c.name) ? `'${c.name}` : c.name;
     return `${valueExpr} AS ${q(guardedAlias)}`;
   }).join(', ');
   const exportSql = `SELECT ${selectList} FROM (${sql})${orderBySQL(plan.orderBy)}${limit ? ` LIMIT ${limit}` : ''}`;
@@ -2878,28 +2932,51 @@ function createDuckDBEngine(){
   };
 }
 
+const ISO_STAMP_RE = /^(\d{4})([-/])(\d{1,2})\2(\d{1,2})(?:[ T](\d{1,2}):(\d\d)(?::(\d\d)(\.\d+)?)?\s*(Z|[+-]\d\d(?::?\d\d)?)?)?$/i;
+function parseStamp(value, dateOnly){
+  const m = ISO_STAMP_RE.exec(String(value).trim());
+  if (!m) return null;
+  const [y, mo, d, h, mi, sec] = [1,3,4,5,6,7].map(i => Number(m[i] || 0));
+  const t = new Date(Date.UTC(2000, mo-1, d, h, mi, sec, Math.floor(Number(m[8] || 0) * 1000)));
+  t.setUTCFullYear(y);
+  if (t.getUTCMonth() !== mo-1 || t.getUTCDate() !== d || h > 23 || mi > 59 || sec > 59) return null;
+  if (dateOnly) t.setUTCHours(0,0,0,0);
+  else if (m[9] && m[9].toUpperCase() !== 'Z'){
+    const z = m[9].replace(':','');
+    t.setTime(t.getTime() - (z[0] === '-' ? -1 : 1) * (Number(z.slice(1,3))*60 + Number(z.slice(3) || 0)) * 60000);
+  }
+  return t;
+}
+function coerceNumber(value, type){
+  if (typeof value === 'string' && !value.trim()) return null;
+  const n = Number(value);
+  if (!Number.isFinite(n)) return null;
+  if (typeof value === 'bigint' && /INT/.test(type)) return value;
+  if (/INT/.test(type)){
+    if (typeof value === 'bigint') return value;
+    if (losesText(value) && !Number.isSafeInteger(n)) return BigInt(String(value).trim());
+    let r = Math.round(Math.abs(n));
+    if (typeof value === 'number' && r - Math.abs(n) === 0.5 && r % 2) r--;
+    return n < 0 && r ? -r : r;
+  }
+  const scale = /^(?:DECIMAL|NUMERIC)\(\d+,\s*(\d+)\)/.exec(type);
+  return scale ? Number(n.toFixed(Number(scale[1]))) : n;
+}
 function coerceForColumn(value, colType){
-  if (value === null || value === undefined) return null;
+  if (value === null || value === undefined || value === '') return null;
   const type = (typeof colType === 'string' ? colType : '').toUpperCase();
   if (isBoolType(type)){
-    if (value === '') return null;
     if (typeof value === 'boolean') return value;
+    if (typeof value === 'number' || typeof value === 'bigint') return Number(value) !== 0;
     const s = String(value).trim().toLowerCase();
     if (['true','t','1','yes','y'].includes(s)) return true;
     if (['false','f','0','no','n'].includes(s)) return false;
-    return null;
+    return losesText(s) && /^-?[1-9]/.test(s) ? true : null;
   }
-  if (isNumericType(type)){
-    if (value === '') return null;
-    if (typeof value === 'number') return value;
-    const n = Number(value);
-    return Number.isFinite(n) ? n : null;
-  }
+  if (isNumericType(type)) return coerceNumber(value, type);
   if (isDateType(type)){
-    if (value === '') return null;
     if (value instanceof Date) return value;
-    const t = Date.parse(value);
-    return Number.isFinite(t) ? new Date(t) : null;
+    return parseStamp(value, type === 'DATE');
   }
   return String(value);
 }
@@ -2931,8 +3008,8 @@ function orderTermsSQL(o, reverse=false){
   const nullsLast = reverse ? !o.nullsLast : !!o.nullsLast;
   return `${q(o.column)} ${desc ? 'DESC' : 'ASC'} NULLS ${nullsLast ? 'LAST' : 'FIRST'}`;
 }
-function orderBySQL(orderBy){
-  return orderBy ? ` ORDER BY ${q(orderBy.column)} ${orderBy.direction==='desc'?'DESC':'ASC'} NULLS ${orderBy.nullsLast?'LAST':'FIRST'}` : '';
+function orderBySQL(orderBy, from){
+  return orderBy ? ` ORDER BY ${from ? `${from}.` : ''}${q(orderBy.column)} ${orderBy.direction==='desc'?'DESC':'ASC'} NULLS ${orderBy.nullsLast?'LAST':'FIRST'}` : '';
 }
 async function ensureRidListTable(rids){
   dataState.ridListTables ??= new Map();
@@ -3011,41 +3088,44 @@ function excelSheetToRows(ws, opts){
   }
   return dataRows.map(r => { const o = {}; names.forEach((n, i) => { o[n] = r[i] === undefined ? null : r[i]; }); return o; });
 }
+function sqlQuotedEnd(sql, i){
+  const c = sql[i];
+  if (c === '$'){
+    if (/[\w$]/.test(sql[i-1] || '')) return i;
+    const tag = /^\$(?:[A-Za-z_]\w*)?\$/.exec(sql.slice(i))?.[0];
+    if (!tag) return i;
+    const end = sql.indexOf(tag, i + tag.length);
+    return end < 0 ? sql.length : end + tag.length;
+  }
+  if (c !== "'" && c !== '"') return i;
+  const slashed = c === "'" && /e/i.test(sql[i-1] || '') && !/[\w$]/.test(sql[i-2] || '');
+  let j = i + 1;
+  while (j < sql.length){
+    if (slashed && sql[j] === '\\') j += 2;
+    else if (sql[j] !== c) j++;
+    else if (sql[j+1] === c) j += 2;
+    else return j + 1;
+  }
+  return sql.length;
+}
 function stripSqlComments(sql){
-  let out='', i=0; const n=sql.length;
-  while (i<n){
-    const c=sql[i], c2=sql[i+1];
-    if (c==="'"||c==='"'){
-      const qc=c; out+=c; i++;
-      while (i<n){
-        if (sql[i]===qc && sql[i+1]===qc){ out+=qc+qc; i+=2; continue; }
-        out+=sql[i]; if (sql[i]===qc){ i++; break; } i++;
-      }
-      continue;
-    }
-    if (c==='-'&&c2==='-'){ while (i<n && sql[i]!=='\n') i++; continue; }
-    if (c==='/'&&c2==='*'){ i+=2; while (i<n && !(sql[i]==='*'&&sql[i+1]==='/')) i++; i+=2; out+=' '; continue; }
-    out+=c; i++;
+  let out = '', i = 0;
+  while (i < sql.length){
+    const end = sqlQuotedEnd(sql, i);
+    if (end > i){ out += sql.slice(i, end); i = end; continue; }
+    if (sql.startsWith('--', i)){ while (i < sql.length && sql[i] !== '\n') i++; continue; }
+    if (sql.startsWith('/*', i)){ const e = sql.indexOf('*/', i+2); i = e < 0 ? sql.length : e+2; out += ' '; continue; }
+    out += sql[i++];
   }
   return out;
 }
 function normalizeUserSql(raw){ return stripSqlComments(String(raw??'')).trim().replace(/;+\s*$/,'').trim(); }
 function hasMultipleStatements(raw){
   const sql = normalizeUserSql(raw);
-  let i = 0; const n = sql.length;
-  while (i < n){
-    const c = sql[i];
-    if (c === "'" || c === '"'){
-      const qc = c; i++;
-      while (i < n){
-        if (sql[i] === qc && sql[i+1] === qc){ i += 2; continue; }
-        if (sql[i] === qc){ i++; break; }
-        i++;
-      }
-      continue;
-    }
-    if (c === ';') return true;
-    i++;
+  for (let i = 0; i < sql.length;){
+    const end = sqlQuotedEnd(sql, i);
+    if (end > i){ i = end; continue; }
+    if (sql[i++] === ';') return true;
   }
   return false;
 }
@@ -3969,6 +4049,17 @@ Object.assign(TRANSFORMS, {
       const orderKey = aq.escape(row => aqOrderKey(row[orderCol]));
       const tieKey = (ctx.hasRid && orderCol !== RID) ? aq.escape(row => row[RID]) : null;
       t = (!d.orderBy && ctx.orderBy) ? TRANSFORMS.sort.toAq(ctx.orderBy, t, ctx) : (tieKey ? t.orderby(orderKey, tieKey) : t.orderby(orderKey));
+      if (table.array(col).some(v => typeof v === 'bigint')){
+        const sorted = t.ungroup().reify(), totals = new Map(), out = [];
+        for (let i = 0; i < sorted.numRows(); i++){
+          const key = (part || []).map(p => String(sorted.get(p, i))).join('\u0000');
+          const v = sorted.get(col, i);
+          const next = v == null ? totals.get(key) : (totals.get(key) ?? 0n) + BigInt(v);
+          totals.set(key, next);
+          out.push(next == null ? null : toExactInt(next));
+        }
+        return sorted.assign(aq.table({ [name]: out })).orderby('__origIdx').select(aq.not('__origIdx'));
+      }
       t = t.derive({ [name]: aq.rolling(aq.op.sum(col), [-Infinity, 0]) });
       if (part) t = t.ungroup();
       t = t.orderby('__origIdx').select(aq.not('__origIdx'));
@@ -4019,18 +4110,22 @@ Object.assign(TRANSFORMS, {
     toAq(d, table, ctx){
       const { aq } = ctx;
       const rollupSpec = {};
+      const exact = [];
       d.aggregations.forEach(a => {
         const name = a.name?.trim() || (a.fn==='count' ? 'Count' : `${a.fn}_${a.column}`);
         const col = a.column;
         if (a.fn === 'count') rollupSpec[name] = aq.op.count();
         else if (a.fn === 'count_distinct'){ const ref = `d[${JSON.stringify(col)}]`; rollupSpec[name] = `d => op.distinct(${ref}) - (op.invalid(${ref}) > 0 ? 1 : 0)`; }
+        else if (['sum','avg','median'].includes(a.fn) && table.array(col).some(v => typeof v === 'bigint')){ exact.push([name, a.fn]); rollupSpec[name] = aq.op.array_agg(col); }
         else if (a.fn === 'sum') rollupSpec[name] = aq.op.sum(col);
         else if (a.fn === 'avg') rollupSpec[name] = aq.op.mean(col);
         else if (a.fn === 'min') rollupSpec[name] = aq.op.min(col);
         else if (a.fn === 'max') rollupSpec[name] = aq.op.max(col);
         else if (a.fn === 'median') rollupSpec[name] = aq.op.median(col);
       });
-      return table.groupby(...d.groupColumns).rollup(rollupSpec);
+      let grouped = table.groupby(...d.groupColumns).rollup(rollupSpec);
+      for (const [name, fn] of exact) grouped = grouped.derive({ [name]: aq.escape(row => exactAggregate(row[name], fn)) });
+      return grouped;
     },
   },
   pivot: {
@@ -4062,14 +4157,22 @@ Object.assign(TRANSFORMS, {
       const { aq } = ctx;
       const groupCols = d.groupColumns?.length ? d.groupColumns : ctx.columns.filter(c => c!==d.onColumn && c!==d.valueColumn && c!==RID);
       const valCol = d.valueColumn;
-      const aggSpec = d.fn === 'sum' ? { [valCol]: aq.op.sum(valCol) }
+      const big = table.array(valCol).some(v => typeof v === 'bigint');
+      if (big && d.fn === 'avg') table = table.derive({ [valCol]: aq.escape(row => row[valCol] == null ? null : Number(row[valCol])) });
+      const aggSpec = big && d.fn === 'sum' ? { [valCol]: aq.op.array_agg(valCol) }
+        : d.fn === 'sum' ? { [valCol]: aq.op.sum(valCol) }
         : d.fn === 'avg' ? { [valCol]: aq.op.mean(valCol) }
         : d.fn === 'count' ? { [valCol]: aq.op.valid(valCol) }
         : d.fn === 'min' ? { [valCol]: aq.op.min(valCol) }
         : d.fn === 'max' ? { [valCol]: aq.op.max(valCol) }
         : { [valCol]: aq.op.any(valCol) };
       const grouped = groupCols.length ? table.groupby(...groupCols) : table;
-      return grouped.pivot(d.onColumn, aggSpec);
+      let out = grouped.pivot(d.onColumn, aggSpec);
+      if (big && d.fn === 'sum'){
+        const names = out.columnNames().filter(n => !groupCols.includes(n));
+        out = out.derive(Object.fromEntries(names.map(n => [n, aq.escape(row => exactAggregate(row[n] || [], 'sum'))])));
+      }
+      return out;
     },
   },
   join: {
@@ -4482,7 +4585,7 @@ function frameToObjects(f, limit){
   return out;
 }
 function frameCompareScalars(a, b){
-  if (typeof a === 'number' && typeof b === 'number') return a < b ? -1 : a > b ? 1 : 0;
+  if ((typeof a === 'number' || typeof a === 'bigint') && (typeof b === 'number' || typeof b === 'bigint')) return a < b ? -1 : a > b ? 1 : 0;
   if (a instanceof Date || b instanceof Date){
     const ta = a instanceof Date ? a.getTime() : a;
     const tb = b instanceof Date ? b.getTime() : b;
@@ -4627,7 +4730,7 @@ function frameAggAdd(st, v){
   if (v == null) return;
   st.n++;
   const num = Number(v);
-  st.sum += num;
+  st.sum = typeof v === 'bigint' || typeof st.sum === 'bigint' ? BigInt(st.sum) + BigInt(v) : st.sum + num;
   if (st.min === null || frameCompareScalars(v, st.min) < 0) st.min = v;
   if (st.max === null || frameCompareScalars(v, st.max) > 0) st.max = v;
   st.distinct.add(v instanceof Date ? v.getTime() : v);
@@ -4635,6 +4738,7 @@ function frameAggAdd(st, v){
   if (st.first === undefined) st.first = v;
 }
 function frameAggResult(st, fn){
+  if (fn === 'avg' && typeof st.sum === 'bigint') return st.n ? Number(st.sum) / st.n : null;
   switch (fn){
     case 'count': return st.count;
     case 'count_nonnull': return st.n;
@@ -4827,10 +4931,10 @@ FR.runningTotal = function(f, opts){
       if (an || bn){ if (an && bn) return 0; return an ? 1 : -1; }
       return frameCompareScalars(va, vb);
     });
-    let running = 0, seenAny = false;
+    let running = 0, seenAny = false, big = false;
     for (const origI of idxs){
       const v = vcol[origI];
-      if (v != null){ running += Number(v); seenAny = true; }
+      if (v != null){ big = big || typeof v === 'bigint'; running = big || typeof running === 'bigint' ? BigInt(running) + BigInt(v) : running + Number(v); seenAny = true; }
       outVals[origI] = seenAny ? running : null;
     }
   }
@@ -4863,7 +4967,7 @@ function inferFrameColumnKind(values){
   for (const v of values){
     if (v == null) continue;
     any = true;
-    if (sawNumber && !/^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(v)) sawNumber = false;
+    if (sawNumber && (losesText(v) || !/^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(v))) sawNumber = false;
     if (sawBool && !/^(true|false)$/i.test(v)) sawBool = false;
     if (sawDate && !(FRAME_ISO_DATE_RE.test(v) && !isNaN(Date.parse(v)))) sawDate = false;
     if (!sawNumber && !sawBool && !sawDate) break;
@@ -4904,12 +5008,13 @@ function frameFromCsv(csvText, opts){
     dataRows = rows;
   }
   const rawCols = names.map((_, ci) => dataRows.map(r => { const v = r[ci]; return (v === undefined || v === '') ? null : v; }));
-  const kinds = rawCols.map(inferFrameColumnKind);
+  const kinds = rawCols.map(c => c.some(losesText) && c.every(v => v == null || /^-?[1-9]\d*$|^0$/.test(v)) ? 'bigint' : inferFrameColumnKind(c));
   const cols = {};
   names.forEach((name, ci) => {
     const kind = kinds[ci];
     cols[name] = rawCols[ci].map(v => {
       if (v == null) return null;
+      if (kind === 'bigint') return toExactInt(v);
       if (kind === 'number') return Number(v);
       if (kind === 'boolean') return /^true$/i.test(v);
       if (kind === 'date') return new Date(Date.parse(v));
@@ -4946,7 +5051,8 @@ function frameInferType(f, col){
     const v = arr[i];
     if (v == null) continue;
     sampled++;
-    if (typeof v === 'number'){ sawNumber = true; if (!Number.isInteger(v)) sawInt = false; }
+    if (typeof v === 'bigint') sawNumber = true;
+    else if (typeof v === 'number'){ sawNumber = true; if (!Number.isInteger(v)) sawInt = false; }
     else if (typeof v === 'boolean') sawBool = true;
     else if (v instanceof Date) sawDate = true;
     else sawString = true;
@@ -5308,6 +5414,25 @@ function loadAq(){
   return aqPromise;
 }
 
+const losesText = (v) => typeof v === 'string' && (/^\s*[+-]?0\d/.test(v) || (/^\s*[+-]?\d+\s*$/.test(v) && !Number.isSafeInteger(Number(v))));
+const toExactInt = (v) => Number.isSafeInteger(Number(v)) ? Number(v) : BigInt(v);
+function exactAggregate(values, fn){
+  const list = values.filter(v => v != null).map(v => BigInt(v)).sort((a, b) => a < b ? -1 : a > b ? 1 : 0);
+  if (!list.length) return null;
+  if (fn === 'median') return (Number(list[(list.length-1) >> 1]) + Number(list[list.length >> 1])) / 2;
+  const total = list.reduce((a, b) => a + b, 0n);
+  return fn === 'avg' ? Number(total) / list.length : toExactInt(total);
+}
+function readCsvLossless(aq, text, opts){
+  if (opts.header !== false) text = text.replace(/^[^\r\n]*/, (line) => line.replace(/(^|[,;\t|])("?)__proto__\2(?=$|[,;\t|])/g, '$1$2__proto___$2'));
+  const raw = aq.fromCSV(text, { ...opts, autoType: false, parse: Object.create(null) });
+  const parse = Object.create(null);
+  for (const name of raw.columnNames()){
+    const col = raw.array(name);
+    for (let i = 0; i < col.length; i++) if (losesText(col[i])){ parse[name] = col.every(v => v == null || v === '' || /^-?[1-9]\d*$|^0$/.test(v)) ? toExactInt : String; break; }
+  }
+  return aq.fromCSV(text, { ...opts, parse });
+}
 function inferType(table, col){
   const arr = table.array(col);
   let sawNumber = false, sawInt = true, sawBool = false, sawDate = false, sawString = false;
@@ -5316,7 +5441,8 @@ function inferType(table, col){
     const v = arr[i];
     if (v == null) continue;
     sampled++;
-    if (typeof v === 'number'){ sawNumber = true; if (!Number.isInteger(v)) sawInt = false; }
+    if (typeof v === 'bigint') sawNumber = true;
+    else if (typeof v === 'number'){ sawNumber = true; if (!Number.isInteger(v)) sawInt = false; }
     else if (typeof v === 'boolean') sawBool = true;
     else if (v instanceof Date) sawDate = true;
     else sawString = true;
@@ -5423,7 +5549,7 @@ function createArqueroEngine(){
           text = splitCsvLines(text).slice(skipRows).join('\n');
         }
         const delimiter = fileName.toLowerCase().endsWith('.tsv') ? '\t' : sniffDelimiter(text);
-        table = aq.fromCSV(text, { parse: 'auto', delimiter, header: firstRowHeader !== false });
+        table = readCsvLossless(aq, text, { delimiter, header: firstRowHeader !== false });
       }
       table = table.derive({ [RID]: () => aq.op.row_number() }).relocate(RID, { before: table.columnNames()[0] });
       bumpSourceGen();
@@ -5475,7 +5601,7 @@ function createArqueroEngine(){
       let text = fileSpec.rows ? '' : (csvText != null ? csvText : new TextDecoder('utf-8').decode(buffer));
       if (skipRows > 0 && !fileSpec.rows) text = splitCsvLines(text).slice(skipRows).join('\n');
       const delimiter = fileName.toLowerCase().endsWith('.tsv') ? '\t' : sniffDelimiter(text);
-      const table = fileSpec.rows ? aq.from(fileSpec.rows) : aq.fromCSV(text, { parse:'auto', delimiter, header: firstRowHeader !== false });
+      const table = fileSpec.rows ? aq.from(fileSpec.rows) : readCsvLossless(aq, text, { delimiter, header: firstRowHeader !== false });
       dataState.rawAqTables[id] = table;
       dataState.secondaryAqTables[id] = table;
     },
@@ -5869,7 +5995,7 @@ function expressEngineId(){
   const flag = new URLSearchParams(location.search).get('engine');
   if (flag === 'frame') return 'frame';
   if (flag === 'arquero') return 'arquero';
-  if (typeof localStorage !== 'undefined' && localStorage.getItem('duckbench-express-engine') === 'frame') return 'frame';
+  if (prefStore.get('duckbench-express-engine') === 'frame') return 'frame';
   return 'arquero';
 }
 function createEngine(id){
@@ -5985,6 +6111,7 @@ const SESSION_STORE = 'sessions';
 const SESSION_KEY = 'last';
 const PIPELINES_STORE = 'pipelines';
 const SOURCES_STORE = 'sources';
+const txDone = (tx) => new Promise((res, rej) => { tx.oncomplete = res; tx.onabort = tx.onerror = () => rej(tx.error || new Error('Storage transaction aborted')); });
 function openSessionDB(){
 return new Promise((resolve, reject) => {
 if (!window.indexedDB){ reject(new Error('IndexedDB unavailable')); return; }
@@ -6007,7 +6134,7 @@ try {
 const db = await openSessionDB();
 const tx = db.transaction(PIPELINES_STORE, 'readwrite');
 tx.objectStore(PIPELINES_STORE).put(entry);
-await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+await txDone(tx);
 db.close();
 return entry;
 } catch(e){ throw new Error(`Couldn’t save pipeline: ${e.message}`); }
@@ -6027,7 +6154,7 @@ try {
 const db = await openSessionDB();
 const tx = db.transaction(PIPELINES_STORE, 'readwrite');
 tx.objectStore(PIPELINES_STORE).delete(id);
-await new Promise((res) => { tx.oncomplete = res; tx.onerror = res; });
+await txDone(tx).catch(() => {});
 db.close();
 } catch(e){}
 }
@@ -6071,7 +6198,7 @@ savedAt: Date.now(),
 if (needsMainBlob) tx.objectStore(SOURCES_STORE).put({ id:'main', file: dataState.sourceFile });
 changedSecondaryIds.forEach(id => tx.objectStore(SOURCES_STORE).put({ id:`sec_${id}`, file: currentSecondary.get(id) }));
 removedSecondaryIds.forEach(id => tx.objectStore(SOURCES_STORE).delete(`sec_${id}`));
-await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+await txDone(tx);
 db.close();
 if (needsMainBlob) lastSavedSourceFile = dataState.sourceFile;
 lastSavedSecondaryFiles = currentSecondary;
@@ -6101,7 +6228,7 @@ secReqs.push({ id: s.id, req });
 });
 }
 };
-await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+await txDone(tx);
 db.close();
 if (!meta) return null;
 const secondarySources = (meta.secondarySources||[]).map(s => {
@@ -6118,7 +6245,7 @@ const tx = db.transaction([SESSION_STORE, SOURCES_STORE], 'readwrite');
 tx.objectStore(SESSION_STORE).delete(SESSION_KEY);
 tx.objectStore(SOURCES_STORE).delete('main');
 lastSavedSecondaryFiles.forEach((_, id) => tx.objectStore(SOURCES_STORE).delete(`sec_${id}`));
-await new Promise(res => { tx.oncomplete = res; tx.onerror = res; });
+await txDone(tx).catch(() => {});
 db.close();
 lastSavedSourceFile = null;
 lastSavedSecondaryFiles = new Map();
@@ -6194,11 +6321,15 @@ toast('Recipe saved.');
 }
 async function handleRecipeFileSelected(file){
 try {
+if (file.size > 5 * 1024 * 1024) throw new Error('Recipe file is larger than 5 MB');
 const text = await file.text();
 const recipe = JSON.parse(text);
-if (!recipe || !Array.isArray(recipe.steps)) throw new Error('Not a valid recipe file');
+const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+if (!isObj(recipe) || !Array.isArray(recipe.steps)) throw new Error('Not a valid recipe file');
+if (recipe.sources != null && !(Array.isArray(recipe.sources) && recipe.sources.every(isObj))) throw new Error('Not a valid recipe file');
 const allRecipeSteps = [...recipe.steps, ...(Array.isArray(recipe.sources) ? recipe.sources.flatMap(s=>Array.isArray(s.steps) ? s.steps : []) : [])];
-const unknownTypes = [...new Set(allRecipeSteps.map(s=>s?.type).filter(t=>!TRANSFORMS[t]))];
+const unknownTypes = [...new Set(allRecipeSteps.map(s=>s?.type).filter(t=>!Object.hasOwn(TRANSFORMS, t)))];
+if (!allRecipeSteps.every(isObj)) throw new Error('Not a valid recipe file');
 if (unknownTypes.length) throw new Error(`This recipe uses steps this version doesn’t know: ${unknownTypes.join(', ')}`);
 const badDataStep = allRecipeSteps.find(s => s.data===null || typeof s.data!=='object' || Array.isArray(s.data));
 if (badDataStep) throw new Error(`This recipe has a “${badDataStep.type}” step with invalid data.`);
@@ -6508,7 +6639,7 @@ const cols = lastPreview.columns;
 const table = (dataState.sourceFileName||'data').replace(/\.[^.]+$/,'').replace(/[^a-zA-Z0-9_]+/g,'_') || 'data';
 const lit = (v, type) => {
 if (v === null || v === undefined) return 'NULL';
-if (isNumericType(type) && !isDecimalType(type)) return typeof v==='bigint' ? v.toString() : String(v);
+if (isNumericType(type) && !isDecimalType(type)) return typeof v==='bigint' ? v.toString() : Number.isFinite(Number(v)) ? String(v) : 'NULL';
 if (typeof v === 'boolean') return v ? 'TRUE' : 'FALSE';
 if (v instanceof Date) return `'${v.toISOString()}'`;
 return `'${String(v).replace(/'/g,"''")}'`;
@@ -9684,7 +9815,7 @@ try {
 const compiled = await compilePipeline(steps, steps.length - 1);
 if (compiled.error) return { error: `step ${compiled.errorIndex + 1}: ${compiled.error}` };
 const wrapped = await wrapSelectForDisplay(compiled.sql);
-const res = await dataState.conn.query(`${wrapped.sql}${orderBySQL(compiled.orderBy)}${compiled.orderBy && compiled.hasRid ? `, ${q(RID)}` : ''}`);
+const res = await dataState.conn.query(`${wrapped.sql}${orderBySQL(compiled.orderBy, '__s')}${compiled.orderBy && compiled.hasRid ? `, ${q(RID)}` : ''}`);
 const { rows } = extractRows(res);
 return { columns: wrapped.columns, rows };
 } catch(e){
@@ -10291,6 +10422,7 @@ window.addEventListener('unhandledrejection', (e) => report(e.reason));
 window.addEventListener('error', (e) => { if (e.error || e.message) report(e.error || e.message); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSessionSnapshot(); });
 window.addEventListener('pagehide', flushSessionSnapshot);
+$('#dropZone').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('#fileInput').click(); } });
 window.addEventListener('beforeunload', (e) => {
 if (!sessionSaveTimer && !sessionSaveFailed) return;
 flushSessionSnapshot();
