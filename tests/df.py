@@ -22,6 +22,16 @@ for c in ['id','zip','big','name','amt','day']:
 for c,op,v in [('amt','>','0'),('name','contains','É'),('zip','=','00123'),('big','=','9007199254740993'),('name','!=','Ann'),('amt','<=','1.5'),('day','>','2024-01-01'),('name','contains','_'),('id','=','4.0')]:
     C.append([f'filter {c}{op}{v}',[S('filter',column=c,mode='operator',operator=op,value=v)]])
 C+=[['group sum big',[S('group_by',groupColumns=['zip'],aggregations=[{'column':'big','fn':'sum','name':'s'},{'column':'big','fn':'avg','name':'m'},{'column':'big','fn':'max','name':'x'}])]],['pivot big sum',[S('pivot',onColumn='zip',valueColumn='big',fn='sum',groupColumns=['id'])]],['pivot big avg',[S('pivot',onColumn='zip',valueColumn='big',fn='avg',groupColumns=['id'])]],['pivot big min',[S('pivot',onColumn='zip',valueColumn='big',fn='min',groupColumns=['id'])]],['pivot big max',[S('pivot',onColumn='zip',valueColumn='big',fn='max',groupColumns=['id'])]],['pivot big flat',[S('pivot',onColumn='zip',valueColumn='big',fn='sum',groupColumns=[])]],['dedupe',[S('remove_duplicates',columns=[])]],['blank',[S('remove_blank_rows')]],['running big',[S('running_total',column='big',orderBy='',name='r',partitionBy=[])]],['split',[S('split_column',column='name',delimiter=',',mode='columns',maxParts=2,keepOriginal=True)]],['merge',[S('merge_columns',columns=['zip','name'],separator='-',name='m',keepOriginal=True)]],['promote',[S('promote_headers')]]]
+C+=[['index',[S('index_column',name='ix',start=1)]],['limit',[S('limit',count=3,offset=1)]],['select',[S('select_columns',columns=['name','id'])]],['remove',[S('remove_columns',columns=['zip'])]],['duplicate',[S('duplicate_column',column='name')]],['rename',[S('rename_column',column='name',newName='n2')]],['trim',[S('trim_clean',columns=['name','zip'])]],['unpivot',[S('unpivot',columns=['zip','amt'],nameColumn='k',valueColumn='v')]],['delete',[S('delete_rows',rids=[1,3])]]]
+for m in ['upper','lower','title']: C.append([f'case {m}',[S('change_case',columns=['name'],mode=m)]])
+for m in ['before','after']:
+    for c,dl in [('name',','),('name',' '),('day','-')]: C.append([f'extract {m} {c} {dl}',[S('extract_text',column=c,mode=m,delimiter=dl,name='e')]])
+C.append(['extract range',[S('extract_text',column='name',mode='range',start=2,length=3,name='e')]])
+C.append(['extract regex',[S('extract_text',column='day',mode='regex',pattern=r'(\d{4})',name='e')]])
+for f,r in [('Ann','Bo'),('1','x'),('00123','7')]:
+    for c in ['name','zip','id','big']: C.append([f'replace {c} {f}',[S('replace_values',column=c,find=f,replace=r,scope='value')]])
+for m in ['rank','dense_rank','row_number']:
+    for c in ['id','amt','big']: C.append([f'rank {m} {c}',[S('rank',column=c,direction='desc',mode=m,name='r',partitionBy=[])]])
 with sync_playwright() as p:
     for ex in ['arquero','frame']:
         b,pg=boot(p); pg.goto('http://localhost/index.html'); pg.wait_for_function('!!window.__ev')

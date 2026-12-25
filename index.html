@@ -4281,7 +4281,7 @@ Object.assign(TRANSFORMS, {
     summary(d){ return `${(d.columns||[]).length} columns → “${d.nameColumn}” / “${d.valueColumn}”`; },
     engines: ['duckdb','arquero'],
     toAq(d, table){
-      return table.fold(d.columns, { as: [d.nameColumn, d.valueColumn] });
+      return table.fold(d.columns, { as: [d.nameColumn, d.valueColumn] }).filter(aq.escape(row => row[d.valueColumn] != null));
     },
   },
   raw_sql: {
@@ -5335,7 +5335,7 @@ const FRAME_IMPLS = {
     return makeFrame(res.names, res.cols, null, res.nrows);
   },
   unpivot(d, f){
-    return FR.fold(f, d.columns, d.nameColumn, d.valueColumn);
+    return FR.filter(FR.fold(f, d.columns, d.nameColumn, d.valueColumn), row => row[d.valueColumn] != null);
   },
   delete_rows(d, f){
     const ridSet = new Set(d.rids.map(String));
