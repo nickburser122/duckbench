@@ -9,7 +9,7 @@ def serve2(route):
 import run; run.serve=serve2
 JS='''(async()=>{const [csv,cases,express]=%s;const d=createEngine('duckdb'),a=createEngine(express);await d.init();
 const o=()=>({format:'csv',fileName:'m.csv',buffer:new TextEncoder().encode(csv),csvText:csv,firstRowHeader:true,skipRows:0});
-await d.loadFile(o());dataState.hasSource=true;await a.loadFile(o());const out=[];
+await d.loadFile(o());dataState.hasSource=true;await a.loadFile(o());const rt='zip,id,city\\n00123,1,Boston\\n00123,4,Dup\\n02134,2,Allston\\n77777,9,Nowhere\\n,,Blank\\n';for(const e of [d,a]){await e.loadSecondarySource('r',{format:'csv',fileName:'r.csv',buffer:new TextEncoder().encode(rt),csvText:rt,firstRowHeader:true,skipRows:0});if(e===d)dataState.secondarySources=[{id:'r',name:'r',columns:await d.getSecondarySourceColumns('r'),steps:[]}]}const out=[];
 for(const [label,steps] of cases){try{const r=await runSelfTestParityCase({label,steps,ordered:label.startsWith('sort')},d,a);if(!r.pass)out.push(label+': '+r.reason)}catch(e){out.push(label+' THREW '+e.message)}}
 return out})()'''
 CSV='id,zip,big,name,amt,day\n1,00123,9007199254740993,Ann,1.50,2024-01-05\n2,02134,12,"O\'Neil, Bo",,2024-02-30\n3,,9007199254740995,"multi\nline",-3,05/03/2024\n4,00123,,émile,1e3,\n4,00123,,émile,1e3,\n5,99999,7,=1+1,abc,2023-12-31\n6,00123,11,Zed,2,2024-01-01\n,,,,,\n'
@@ -32,6 +32,8 @@ for f,r in [('Ann','Bo'),('1','x'),('00123','7')]:
     for c in ['name','zip','id','big']: C.append([f'replace {c} {f}',[S('replace_values',column=c,find=f,replace=r,scope='value')]])
 for m in ['rank','dense_rank','row_number']:
     for c in ['id','amt','big']: C.append([f'rank {m} {c}',[S('rank',column=c,direction='desc',mode=m,name='r',partitionBy=[])]])
+for jt in ['left','inner','right','full','left_semi','left_anti']:
+    for k in ['zip','id']: C.append([f'join {jt} {k}',[S('join',rightSource='r',leftKey=k,rightKey=k,joinType=jt,matchMode='exact',extraKeys=[],bring=None,prefix='r_')]])
 with sync_playwright() as p:
     for ex in ['arquero','frame']:
         b,pg=boot(p); pg.goto('http://localhost/index.html'); pg.wait_for_function('!!window.__ev')
