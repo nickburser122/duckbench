@@ -4280,7 +4280,8 @@ Object.assign(TRANSFORMS, {
     },
     summary(d){ return `${(d.columns||[]).length} columns → “${d.nameColumn}” / “${d.valueColumn}”`; },
     engines: ['duckdb','arquero'],
-    toAq(d, table){
+    toAq(d, table, ctx){
+      const { aq } = ctx;
       return table.fold(d.columns, { as: [d.nameColumn, d.valueColumn] }).filter(aq.escape(row => row[d.valueColumn] != null));
     },
   },
